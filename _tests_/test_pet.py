@@ -5,12 +5,12 @@ import json       # leitor e escritor de arquivos json
 
 # 2 - classe (opcional no Python, em muitos casos)
 
-# 2.1 - atributos ou variaveis
+# 2.1 - atributos ou variáveis
 # consulta e resultado esperado
-pet_id = 1809199701          # códgio do animal
+pet_id = 1809199701          # código do animal
 pet_name = "Snoopy"          # nome do animal
-pet_category_id = 1          # códgio da categoria do animal
-pet_category_name = "dog"    # títlo da categoria
+pet_category_id = 1          # código da categoria do animal
+pet_category_name = "dog"    # título da categoria
 pet_tag_id = 1               # código do rótulo
 pet_tag_name = "vacinado"    # título do rótulo
 pet_status = "available"     # status do animal
@@ -43,5 +43,25 @@ def test_post_pet():                          # testar o post da unidade pet
     assert response_body['name'] == pet_name
     assert response_body['category']['name']== pet_category_name
     assert response_body['tags'][0]['name'] == pet_tag_name
+
+def test_get_pet():
+    # Configura
+    # Dados de Entrada e Sáida / Resultado Esperado estão na seção de atributos antes das funções
+
+    # Executa
+    response = requests.get(
+        url=f'{url}/{pet_id}',   # chama o enderço do get/consulta passando o código do animal
+        headers=headers
+        # não tem corpo de mensagem / body
+    )
+
+    # Valida
+    response_body = response.json()
+
+    assert response.status_code == 200
+    assert response_body['name'] == pet_name
+    assert response_body['category']['id'] == pet_category_id
+    assert response_body['tags'][0]['id'] == pet_tag_id
+    assert response_body['status'] == pet_status
 
 
