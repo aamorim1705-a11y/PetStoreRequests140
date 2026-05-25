@@ -1,18 +1,18 @@
 {
-  "id": 1809199701,
-  "category": {
-    "id": 1,
-    "name": "dog"
-  },
-  "name": "Snoopy",
-  "photoUrls": [
-    ""
-  ],
-  "tags": [
-    {
+    "id": 1809199701,
+    "category": {
       "id": 1,
-      "name": "vacinado"
-    }
-  ],
-  "status": "sold"
-}
+      "name": "dog"
+    },
+    "name": "Snoopy",
+    "photoUrls": [
+      ""
+    ],
+    "tags": [
+      {
+        "id": 1,
+        "name": "vacinado"
+      }
+    ],
+    "status": "sold"
+  }
